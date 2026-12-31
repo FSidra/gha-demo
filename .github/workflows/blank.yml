@@ -1,27 +1,17 @@
 # This is a basic workflow to help you get started with Actions
 
-name: Hello World
+name: Github action demo
 
 # Controls when the workflow will run
 on: push
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
- build:
-   runs-on: ubuntu-latest
-   steps:
-     - name: Build step
-       run: echo "A demo build"
- test: 
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Test phase
-        run: echo "Running test cases"
-
- deploy:
-   runs-on: ubuntu-latest
-   needs: test
-   steps:
-     - name: Deploy the app
-       run: echo "Deploying the app"
+ action-demo:
+  runs-on: ubuntu-latest
+  steps:
+   - name: checkout the code
+     uses: actions/checkout@v4
+   - name: print index.html
+     run: cat index.html
+     

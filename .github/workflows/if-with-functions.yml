@@ -1,0 +1,40 @@
+name: nice if example
+on:
+    push:
+        branches:
+        - main
+        - deve
+        - feature/**
+jobs: 
+    quality_check:
+        runs-on: ubuntu-latest
+        if: startsWith(github.ref_name,'feature') && github.event == 'push'
+        steps:
+            - name: perform code quality check
+              run: echo "performing checks"
+    dev_deploy:
+        runs-on: ubuntu-latest
+        if: github.ref_name == 'develop' && github.event == 'push'
+        steps:
+            - name: dev deploy
+              run: echo "deploying the code to dev environment"
+    prod_deploy:
+        runs-on: ubuntu-latest
+        if: github.ref_name == 'main' && github.event == 'push'
+        steps:
+            - name: prod deploy
+              run: echo "deploying the code to prod environment"
+    succes_notify:
+        runs-on: ubuntu-latest
+        needs: [quality_check, dev_deploy, prod_deploy]
+        if: success() && !failure()
+        steps:
+            - name: notify success
+              run: echo "notifying the success of the workflow"
+    failure_notify:
+        runs-on: ubuntu-latest
+        needs: [quality_check, dev_deploy, prod_deploy]
+        if: failure()
+        steps:
+            - name: notify failure
+              run: echo "notifying the failure of the workflow"

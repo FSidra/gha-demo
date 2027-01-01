@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: running if main branch is main
-        if: github.ref == "refs/heads/main"
+        if: github.ref_name == "main"
         run: echo "running for main branch"
       - name: run this step
         run: echo "running this step"
